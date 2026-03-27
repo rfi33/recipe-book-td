@@ -2,9 +2,14 @@ import { useState } from 'react'
 import recipes from './data/recipes.json'
 import styles from './App.module.css'
 import RecipeList from './components/RecipeList/RecipeList.jsx'
+import RecipeSearch from './components/SearchRecipe/RecipeSearch.jsx'
 
 export default function App() {
   const [orderedRecipes, setOrderedRecipes] = useState(recipes)
+  const [searchTerm,setSearchTerm] = useState("")
+
+  const filterRecipe = orderedRecipes.filter((recipe)=>
+  recipe.name.toLowerCase().includes(searchTerm.toLocaleLowerCase()));
 
   function handleToggleOrder() {
     setOrderedRecipes((prev) => [...prev].reverse())
@@ -25,8 +30,11 @@ export default function App() {
         </div>
       </header>
       <main className={styles.main}>
-        <RecipeList recipes={orderedRecipes} />
+        <RecipeSearch searchTerm={searchTerm} onChange={setSearchTerm}> </RecipeSearch>
+        <RecipeList recipes={filterRecipe}  />
       </main>
+
+  
     </div>
   )
 }
